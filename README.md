@@ -107,7 +107,11 @@ What happens automatically:
 1. The main agent defines the read-only `mots-judge` subagent ([`skills/mots/references/judge-prompt.md`](skills/mots/references/judge-prompt.md)).
 2. It weaves an initial pair (**A** and **B**) from two genuinely distinct hypotheses via fresh `image-generator` subagents.
 3. For each round (4–5 by default), it blinds the pair with [`skills/mots/scripts/blind_pair.py`](skills/mots/scripts/blind_pair.py), spawns a fresh cold `mots-judge`, keeps the winner untouched, discards the loser, and weaves a brand-new challenger from scratch informed by what the judge diagnosed as alive vs. dead/missing.
-4. It delivers the surviving champion along with the round-by-round evolutionary summary.
+4. It copies the surviving champion to an upload-friendly location (`~/Pictures/`
+   by default, falling back to `~/Downloads/`—avoiding hidden `.gemini/` artifact
+   folders and `Desktop`, which Linux/GNOME upload pickers omit from their
+   sidebar) unless you specify a custom output path, and presents the
+   round-by-round evolutionary summary.
 
 ## Repository Structure
 

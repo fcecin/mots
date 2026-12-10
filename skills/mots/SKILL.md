@@ -104,8 +104,15 @@ report the capacity stop honestly.
 
 ### 5. Deliver the Final Champion
 
-- Present the final winning image with a clickable `file://` link (and open it
-  in the user's viewer if they asked to pop it open).
+- **Copy to an upload-friendly visible directory.** `image-generator` saves
+  images inside hidden dot-directories (e.g. `~/.gemini/...`) that browser
+  upload file pickers hide by default, and Linux/GNOME file portals also omit
+  `Desktop` from their sidebar. Unless the user gave an explicit output path,
+  copy the surviving champion under a clean descriptive filename into
+  `~/Pictures/` (falling back to `~/Downloads/` if `~/Pictures/` does not exist;
+  never overwrite an existing file—append a short suffix if needed).
+- Present the upload-ready file path with a clickable `file://` link (and open
+  it in the user's image viewer if they asked to pop it open).
 - Summarize the round-by-round evolutionary trajectory briefly (which candidate
   survived each round and what the cold judge spotted as alive vs. dead/missing)
   so the user can inspect any round or keep iterating from the champion.
